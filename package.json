@@ -1,0 +1,38 @@
+{
+  "name": "easy-mcp-br",
+  "version": "1.0.0",
+  "description": "Second brain for Brazilian and global MCPs in opencode — low token cost, high productivity",
+  "bin": {
+    "easy-mcp-br": "./bin/easy-mcp-br.js"
+  },
+  "keywords": [
+    "opencode",
+    "mcp",
+    "hostinger",
+    "abacatepay",
+    "asaas",
+    "brazil",
+    "brasil",
+    "model-context-protocol",
+    "brazilian-mcp",
+    "second-brain"
+  ],
+  "license": "MIT",
+  "private": false,
+  "homepage": "https://github.com/mateussiqueira/easy-mcp-br#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mateussiqueira/easy-mcp-br.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mateussiqueira/easy-mcp-br/issues"
+  },
+  "author": "Matthew Siqueira <matthew@cvaprovado.com.br>",
+  "dependencies": {
+    "commander": "^12.0.0",
+    "inquirer": "^9.0.0",
+    "chalk": "^5.0.0",
+    "strip-json-comments": "^5.0.0"
+  },
+  "type": "module"
+}

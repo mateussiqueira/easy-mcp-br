@@ -1,0 +1,13 @@
+{
+  "name": "easy-mcp-br-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for easy-mcp-br catalog — list, search, and configure Brazilian MCP services",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "easy-mcp-br-mcp": "./index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0"
+  }
+}
