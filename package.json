@@ -1,10 +1,7 @@
 {
   "name": "easy-mcp-br",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Second brain for Brazilian and global MCPs in opencode — low token cost, high productivity",
-  "bin": {
-    "easy-mcp-br": "./bin/easy-mcp-br.js"
-  },
   "keywords": [
     "opencode",
     "mcp",
