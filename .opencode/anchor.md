@@ -46,7 +46,11 @@
 - Fundamentos científicos adicionados: 7 papers referenciados (Clark & Chalmers 1998, Cowan 2001, Liu et al. 2024 TACL, Hsieh et al. 2024 ACL, Sweller 1988, Yen et al. 2024 ACL, Forte 2022)
 - GitHub Pages atualizado com seção de ciência com toggle EN/PT + referências completas
 - README.md e README.pt.md com seção científica + catálogo atualizado (108 serviços, 20 grupos)
-- Bot Telegram + Discord funcionais (commit e push feitos)
+- Bot Telegram configurado com token do Albert e rodando como launchd service
+- Sync de comandos Telegram realizado (10 comandos)
+- Discord sem token disponível — apenas estrutura pronta
+- Release v1.1.0 criada no GitHub + Homebrew tap atualizado
+- Bot testado e funcionando (polling ativo, sem erros)
 
 ### In Progress
 - Nada no momento
