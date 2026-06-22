@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — easy-mcp-br</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="hero">
+    <div class="container">
+      <h1>404</h1>
+      <p style="font-size:18px;color:var(--text-secondary);">Page not found</p>
+      <div class="hero-commands" style="margin-top:20px;">
+        <a href="." style="color:var(--accent);font-size:16px;">← Back to home</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    const lang = localStorage.getItem('easy-mcp-br-lang') || 'en';
+    document.querySelector('p').textContent = lang === 'pt' ? 'Página não encontrada' : 'Page not found';
+  </script>
+</body>
+</html>

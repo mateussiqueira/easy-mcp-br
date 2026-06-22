@@ -19,6 +19,11 @@ export const GROUPS = {
     emoji: '📱',
     description: 'WhatsApp, e-mail, SMS, notificações',
   },
+  crm: {
+    name: 'CRM & Suporte',
+    emoji: '🤝',
+    description: 'CRM, helpdesk, automação de marketing, vendas',
+  },
   infra: {
     name: 'Infraestrutura',
     emoji: '☁️',
@@ -182,6 +187,57 @@ export const SERVICES = {
   },
 
   // ===== BRASIL: FISCAL / ERP =====
+  contaazul: {
+    name: 'Conta Azul',
+    group: 'fiscal',
+    description: 'ERP brasileiro (NF-e, vendas, financeiro)',
+    setupGuide: 'https://contaazul.com/developers/',
+    setupSteps: ['1. Acesse o painel Conta Azul', '2. Gere API key em Configurações'],
+    tags: ['erp', 'nfe', 'vendas', 'financeiro'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'conta-azul',
+        command: ['npx', '-y', '@codespar/mcp-conta-azul'],
+        envVar: 'CONTA_AZUL_API_KEY',
+        description: '20 ferramentas: NF-e, vendas, financeiro, produtos',
+      },
+    ],
+  },
+  bling: {
+    name: 'Bling',
+    group: 'fiscal',
+    description: 'ERP brasileiro (vendas, NF-e, estoque, financeiro)',
+    setupGuide: 'https://developer.bling.com.br/',
+    setupSteps: ['1. Acesse https://developer.bling.com.br', '2. Gere chave de API'],
+    tags: ['erp', 'nfe', 'estoque', 'vendas'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'bling',
+        command: ['npx', '-y', '@codespar/mcp-bling'],
+        envVar: 'BLING_API_KEY',
+        description: '28 ferramentas: vendas, NF-e, estoque, financeiro, contatos',
+      },
+    ],
+  },
+  tinyerp: {
+    name: 'Tiny ERP',
+    group: 'fiscal',
+    description: 'ERP brasileiro (notas, vendas, estoque)',
+    setupGuide: 'https://tiny.com.br/ajuda/api/',
+    setupSteps: ['1. Acesse o painel Tiny', '2. Gere seu token em Integrações'],
+    tags: ['erp', 'nfe', 'estoque'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'tiny-erp',
+        command: ['npx', '-y', '@codespar/mcp-tiny'],
+        envVar: 'TINY_ERP_API_KEY',
+        description: '21 ferramentas: notas, vendas, estoque, contas',
+      },
+    ],
+  },
   nuvemfiscal: {
     name: 'Nuvem Fiscal',
     group: 'fiscal',
@@ -254,6 +310,23 @@ export const SERVICES = {
   },
 
   // ===== BRASIL: COMUNICAÇÃO =====
+  twilio: {
+    name: 'Twilio',
+    group: 'comunicacao',
+    description: 'API de comunicações (SMS, voz, WhatsApp, e-mail)',
+    setupGuide: 'https://www.twilio.com/docs/ai/mcp',
+    setupSteps: ['1. Acesse https://console.twilio.com', '2. Copie Account SID e Auth Token'],
+    tags: ['sms', 'whatsapp', 'voz', 'email'],
+    tokenCost: 'alto',
+    mcpEntries: [
+      {
+        id: 'twilio',
+        command: ['npx', '-y', '@twilio-alpha/mcp'],
+        envVar: 'TWILIO_ACCOUNT_SID',
+        description: 'Ferramentas: SMS, voz, WhatsApp, e-mail, verificação',
+      },
+    ],
+  },
   zapi: {
     name: 'Z-API',
     group: 'comunicacao',
@@ -268,6 +341,59 @@ export const SERVICES = {
         command: ['npx', '-y', '@codespar/mcp-z-api'],
         envVar: 'Z_API_KEY',
         description: 'Ferramentas: enviar mensagem, mídia, grupo, webhook',
+      },
+    ],
+  },
+
+  // ===== BRASIL: CRM & SUPORTE =====
+  rdstation: {
+    name: 'RD Station',
+    group: 'crm',
+    description: 'Automação de marketing e CRM brasileiro',
+    setupGuide: 'https://developers.rdstation.com/',
+    setupSteps: ['1. Acesse https://developers.rdstation.com', '2. Crie um app e obtenha credenciais OAuth'],
+    tags: ['crm', 'marketing', 'automacao'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'rd-station',
+        command: ['npx', '-y', '@codespar/mcp-rd-station'],
+        envVar: 'RD_STATION_API_KEY',
+        description: '18 ferramentas: leads, campanhas, conversões, funis',
+      },
+    ],
+  },
+  piperun: {
+    name: 'PipeRun',
+    group: 'crm',
+    description: 'CRM brasileiro (negócios, pessoas, empresas)',
+    setupGuide: 'https://docs.pipe.run/',
+    setupSteps: ['1. Acesse o painel PipeRun', '2. Vá em Configurações > API'],
+    tags: ['crm', 'negocios', 'vendas'],
+    tokenCost: 'alto',
+    mcpEntries: [
+      {
+        id: 'piperun',
+        command: ['npx', '-y', 'github:dinhogehm/mcp-piperun'],
+        envVar: 'PIPERUN_API_KEY',
+        description: '32 ferramentas: negócios, pessoas, empresas, tarefas',
+      },
+    ],
+  },
+  zendesk: {
+    name: 'Zendesk',
+    group: 'crm',
+    description: 'Helpdesk e suporte ao cliente',
+    setupGuide: 'https://developer.zendesk.com/',
+    setupSteps: ['1. Acesse https://developer.zendesk.com', '2. Crie um app e obtenha credenciais'],
+    tags: ['helpdesk', 'suporte', 'tickets'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'zendesk',
+        command: ['npx', '-y', '@fruggr/zendesk-mcp-server'],
+        envVar: 'ZENDESK_API_KEY',
+        description: 'Ferramentas: tickets, help center, usuários, busca',
       },
     ],
   },
@@ -291,6 +417,24 @@ export const SERVICES = {
       },
     ],
   },
+  viacep: {
+    name: 'ViaCEP',
+    group: 'dados_br',
+    description: 'Consulta de CEP gratuita (alternativa ao BrasilAPI)',
+    setupGuide: 'https://viacep.com.br/',
+    setupSteps: ['Sem necessidade de chave — API pública'],
+    tags: ['cep', 'publico', 'gratuito'],
+    tokenCost: 'baixo',
+    needsApiKey: false,
+    mcpEntries: [
+      {
+        id: 'viacep',
+        command: ['npx', '-y', 'guilhermelirio/brazilian-cep-mcp'],
+        envVar: null,
+        description: '1 ferramenta: consultar CEP com dados completos',
+      },
+    ],
+  },
   ibge: {
     name: 'IBGE',
     group: 'dados_br',
@@ -311,6 +455,41 @@ export const SERVICES = {
   },
 
   // ===== BRASIL: BANKING =====
+  bancointer: {
+    name: 'Banco Inter',
+    group: 'banking',
+    description: 'Banco digital PJ (boletos, Pix, saldo, extrato)',
+    setupGuide: 'https://developers.bancointer.com.br/',
+    setupSteps: ['1. Acesse o portal do desenvolvedor Inter', '2. Gere certificado mTLS e credenciais'],
+    tags: ['boleto', 'pix', 'saldo', 'extrato'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'banco-inter',
+        command: ['npx', '-y', '@samuelmoraesf/mcp-banco-inter'],
+        envVar: 'INTER_CLIENT_ID',
+        description: '6 ferramentas: saldo, extrato, boleto, Pix, webhook',
+      },
+    ],
+  },
+  contasimples: {
+    name: 'Conta Simples',
+    group: 'banking',
+    description: 'Cartão corporativo e gestão financeira',
+    setupGuide: 'https://developers.contasimples.com/',
+    setupSteps: ['1. Acesse https://developers.contasimples.com', '2. Configure OAuth'],
+    tags: ['cartao', 'corporativo', 'gestao'],
+    tokenCost: 'medio',
+    needsApiKey: false,
+    mcpEntries: [
+      {
+        id: 'conta-simples',
+        command: [],
+        envVar: null,
+        description: 'MCP nativo hospedado (OAuth): transações, cartões, saldo',
+      },
+    ],
+  },
   starkbank: {
     name: 'Stark Bank',
     group: 'banking',
@@ -330,6 +509,40 @@ export const SERVICES = {
   },
 
   // ===== BRASIL: E-COMMERCE =====
+  mercadolivre: {
+    name: 'Mercado Livre',
+    group: 'ecommerce',
+    description: 'Maior marketplace da América Latina',
+    setupGuide: 'https://developers.mercadolivre.com.br/',
+    setupSteps: ['1. Acesse https://developers.mercadolivre.com.br', '2. Crie um app e obtenha credenciais'],
+    tags: ['marketplace', 'mercadolivre', 'ml'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'mercadolivre',
+        command: ['npx', '-y', '@dan1d/mercadolibre-mcp'],
+        envVar: 'MERCADO_LIVRE_ACCESS_TOKEN',
+        description: '8 ferramentas: produtos, ordens, busca, categorias',
+      },
+    ],
+  },
+  nuvemshop: {
+    name: 'Nuvemshop',
+    group: 'ecommerce',
+    description: 'Plataforma de e-commerce brasileira',
+    setupGuide: 'https://www.nuvemshop.com.br/developers',
+    setupSteps: ['1. Acesse o painel Nuvemshop', '2. Vá em Configurações > API'],
+    tags: ['ecommerce', 'loja', 'tiendanube'],
+    tokenCost: 'medio',
+    mcpEntries: [
+      {
+        id: 'nuvemshop',
+        command: ['npx', '-y', '@traid/tiendanube-mcp'],
+        envVar: 'NUVEMSHOP_ACCESS_TOKEN',
+        description: '13 ferramentas: produtos, pedidos, clientes, carrinho',
+      },
+    ],
+  },
   vtex: {
     name: 'VTEX',
     group: 'ecommerce',

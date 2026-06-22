@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>easy-mcp-br — Second Brain for MCPs</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <meta name="description" content="Second brain for Brazilian and global MCPs in opencode — low token cost, high productivity">
+  <meta property="og:title" content="easy-mcp-br — Second Brain for MCPs">
+  <meta property="og:description" content="Low token cost, high productivity. 34 services, 41 MCPs, 10 groups.">
+  <meta property="og:image" content="https://opengraph.githubassets.com/1/mateussiqueira/easy-mcp-br">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo"><a href=".">🧠 easy-mcp-br</a></div>
+      <nav>
+        <a href="https://github.com/mateussiqueira/easy-mcp-br">GitHub</a>
+        <a href="https://github.com/mateussiqueira/easy-mcp-br/issues">Issues</a>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+          <button class="lang-btn" data-lang="pt" onclick="switchLang('pt')">PT</button>
+        </div>
+      </nav>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>easy-mcp-br</h1>
+        <p id="hero-subtitle">Second brain for Brazilian and global MCPs in opencode — low token cost, high productivity</p>
+        <div class="badges">
+          <a href="https://github.com/mateussiqueira/easy-mcp-br"><img src="https://img.shields.io/github/stars/mateussiqueira/easy-mcp-br?style=flat&color=58a6ff" alt="Stars"></a>
+          <a href="https://github.com/mateussiqueira/easy-mcp-br/releases"><img src="https://img.shields.io/github/v/release/mateussiqueira/easy-mcp-br?style=flat&color=3fb950" alt="Release"></a>
+          <a href="https://www.npmjs.com/package/easy-mcp-br"><img src="https://img.shields.io/npm/v/easy-mcp-br?style=flat&color=cb3837" alt="npm"></a>
+          <a href="https://github.com/mateussiqueira/easy-mcp-br/blob/main/LICENSE"><img src="https://img.shields.io/github/license/mateussiqueira/easy-mcp-br?style=flat&color=8b949e" alt="License"></a>
+        </div>
+        <div class="hero-commands">
+          <code>npx easy-mcp-br init</code>
+          <code>npm install -g easy-mcp-br</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="card">
+        <h3>📥 Installation</h3>
+        <div class="install-tabs">
+          <button class="install-tab" data-tab="npm">npm</button>
+          <button class="install-tab" data-tab="brew">Homebrew</button>
+          <button class="install-tab" data-tab="apt">APT</button>
+          <button class="install-tab" data-tab="direct">Direct</button>
+        </div>
+        <div class="install-code">
+          <code id="install-code">npx easy-mcp-br init</code>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 id="philosophy-title">🧠 Philosophy</h3>
+        <ul id="philosophy-items"></ul>
+      </section>
+
+      <section class="card">
+        <h3 id="catalog-title">📦 Catalog — 34 services, 41 MCPs, 10 groups</h3>
+        <p style="margin-bottom:16px;color:var(--orange);font-size:14px;" id="catalog-note">Activate EVERYTHING = ~39,400 tokens. Keep below 3,000t.</p>
+        <div class="groups-grid" id="groups-grid"></div>
+      </section>
+
+      <section class="card">
+        <h3>⚡ Commands</h3>
+        <table id="commands-table"></table>
+      </section>
+
+      <section class="card">
+        <h3 id="brain-title">🧠 How the Second Brain Works</h3>
+        <ul id="brain-items"></ul>
+      </section>
+
+      <section class="card">
+        <h3 id="security-title">🔒 Security</h3>
+        <ul id="security-items"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footer-text">MIT License — Made with 🧠 by Matthew Siqueira</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-secondary)">
+        <a href="https://github.com/mateussiqueira/easy-mcp-br" style="color:var(--accent)">GitHub</a> ·
+        <a href="https://github.com/mateussiqueira/easy-mcp-br/issues" style="color:var(--accent)">Issues</a> ·
+        <a href="https://www.npmjs.com/package/easy-mcp-br" style="color:var(--accent)">npm</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

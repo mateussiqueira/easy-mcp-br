@@ -12,7 +12,10 @@ Baseado em ~200t (baixo), ~600t (medio), ~1800t (alto) por MCP.
   🔴 🔑 iugu: ~1.800t | Gateway brasileiro (assinaturas, boleto, cartão)
   🔴 🔑 zoop: ~1.800t | Pagamentos e marketplace (split, cartão, Pix)
 
-📄 Fiscal/ERP: █░░░░░░░░░░░░░░░░░░░ ~1.200 tokens
+📄 Fiscal/ERP: ███░░░░░░░░░░░░░░░░░ ~3.000 tokens
+  🟡 🔑 contaazul: ~600t | ERP brasileiro (NF-e, vendas, financeiro)
+  🟡 🔑 bling: ~600t | ERP brasileiro (vendas, NF-e, estoque)
+  🟡 🔑 tinyerp: ~600t | ERP brasileiro (notas, vendas, estoque)
   🟡 🔑 nuvemfiscal: ~600t | Emissão de NF-e, NFSe, CT-e, MDF-e
   🟡 🔑 omie: ~600t | ERP brasileiro (vendas, estoque, financeiro, NF-e)
 
@@ -20,17 +23,28 @@ Baseado em ~200t (baixo), ~600t (medio), ~1800t (alto) por MCP.
   🟡 🔑 correios: ~600t | Rastreio, frete, SEDEX, PAC, logística reversa
   🟡 🔑 melhoreenvio: ~600t | Frete multicarrier (Correios, JadLog, Buslog, Azul)
 
-📱 Comunicação: █░░░░░░░░░░░░░░░░░░░ ~600 tokens
+📱 Comunicação: ██░░░░░░░░░░░░░░░░░░ ~2.400 tokens
+  🔴 🔑 twilio: ~1.800t | SMS, voz, WhatsApp, e-mail, verificação
   🟡 🔑 zapi: ~600t | WhatsApp API brasileira (envio, recebimento, automação)
 
-🇧🇷 Dados Públicos BR: █░░░░░░░░░░░░░░░░░░░ ~400 tokens
+🤝 CRM & Suporte: ███░░░░░░░░░░░░░░░░░ ~3.000 tokens
+  🟡 🔑 rdstation: ~600t | Automação de marketing e CRM
+  🔴 🔑 piperun: ~1.800t | CRM brasileiro (negócios, pessoas, empresas)
+  🟡 🔑 zendesk: ~600t | Helpdesk e suporte ao cliente
+
+🇧🇷 Dados Públicos BR: █░░░░░░░░░░░░░░░░░░░ ~600 tokens
   🟢 🔓 brasilapi: ~200t | API pública: CEP, CNPJ, bancos, feriados, DDD
+  🟢 🔓 viacep: ~200t | Consulta de CEP gratuita
   🟢 🔓 ibge: ~200t | Dados oficiais: censo, PIB, população, indicadores
 
-🏦 Banking: █░░░░░░░░░░░░░░░░░░░ ~600 tokens
+🏦 Banking: ██░░░░░░░░░░░░░░░░░░ ~1.800 tokens
+  🟡 🔑 bancointer: ~600t | Banco digital PJ (boletos, Pix, saldo, extrato)
+  🟡 🔓 contasimples: ~600t | Cartão corporativo (MCP nativo OAuth)
   🟡 🔑 starkbank: ~600t | Banco digital para empresas (boletos, Pix, pagamentos)
 
-🛒 E-commerce: ██░░░░░░░░░░░░░░░░░░ ~2.400 tokens
+🛒 E-commerce: ████░░░░░░░░░░░░░░░░ ~3.600 tokens
+  🟡 🔑 mercadolivre: ~600t | Marketplace da América Latina
+  🟡 🔑 nuvemshop: ~600t | Plataforma de e-commerce brasileira
   🔴 🔑 vtex: ~1.800t | Plataforma de e-commerce enterprise
   🟡 🔑 shopee: ~600t | Marketplace Shopee Brasil
 
@@ -44,5 +58,5 @@ Baseado em ~200t (baixo), ~600t (medio), ~1800t (alto) por MCP.
   🟢 🔓 filesystem: ~200t | Operações com arquivos e diretórios
 
 ---
-Total se ativar TUDO: ████████████████████ ~30.200 tokens
+Total se ativar TUDO: ████████████████████ ~39.400 tokens
 Recomendado: mantenha abaixo de 3000t (só os grupos necessários)

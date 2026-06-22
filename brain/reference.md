@@ -14,6 +14,9 @@ Para ativar: `easy-mcp-br add <id>`. Só ative o que for usar.
 - 🔴 `zoop`: 28 ferramentas: pagamentos, split, sellers, Pix | env:ZOOP_API_KEY | ~1800 tokens
 
 ## 📄 Fiscal/ERP
+- 🟡 `conta-azul`: 20 ferramentas: NF-e, vendas, financeiro, produtos | env:CONTA_AZUL_API_KEY | ~600 tokens
+- 🟡 `bling`: 28 ferramentas: vendas, NF-e, estoque, financeiro | env:BLING_API_KEY | ~600 tokens
+- 🟡 `tiny-erp`: 21 ferramentas: notas, vendas, estoque, contas | env:TINY_ERP_API_KEY | ~600 tokens
 - 🟡 `nuvem-fiscal`: Ferramentas: emissão NFe/NFSe, CT-e, MDF-e | env:NUVEM_FISCAL_API_KEY | ~600 tokens
 - 🟡 `omie`: Ferramentas: vendas, estoque, financeiro, NF-e | env:OMIE_API_KEY | ~600 tokens
 
@@ -22,16 +25,27 @@ Para ativar: `easy-mcp-br add <id>`. Só ative o que for usar.
 - 🟡 `melhor-envio`: 18 ferramentas: cotação, etiqueta, rastreio | env:MELHOR_ENVIO_API_TOKEN | ~600 tokens
 
 ## 📱 Comunicação
+- 🔴 `twilio`: SMS, voz, WhatsApp, e-mail, verificação | env:TWILIO_ACCOUNT_SID | ~1800 tokens
 - 🟡 `z-api`: Ferramentas: enviar mensagem, mídia, grupo, webhook | env:Z_API_KEY | ~600 tokens
+
+## 🤝 CRM & Suporte
+- 🟡 `rd-station`: 18 ferramentas: leads, campanhas, conversões, funis | env:RD_STATION_API_KEY | ~600 tokens
+- 🔴 `piperun`: 32 ferramentas: negócios, pessoas, empresas, tarefas | env:PIPERUN_API_KEY | ~1800 tokens
+- 🟡 `zendesk`: Tickets, help center, usuários, busca | env:ZENDESK_API_KEY | ~600 tokens
 
 ## 🇧🇷 Dados Públicos BR
 - 🟢 `brasil-api`: CEP, CNPJ, bancos, feriados, DDD — sem API key | 🔓 publico | ~200 tokens
+- 🟢 `viacep`: Consulta de CEP gratuita — sem API key | 🔓 publico | ~200 tokens
 - 🟢 `ibge`: 22 ferramentas: SIDRA, censo, malhas, indicadores | 🔓 publico | ~200 tokens
 
 ## 🏦 Banking
+- 🟡 `banco-inter`: saldo, extrato, boleto, Pix, webhook | env:INTER_CLIENT_ID | ~600 tokens
+- 🟡 `conta-simples`: MCP nativo (OAuth): transações, cartões, saldo | 🔓 hosted | ~600 tokens
 - 🟡 `stark-bank`: Ferramentas: boleto, Pix, pagamentos, conciliação | env:STARK_BANK_API_KEY | ~600 tokens
 
 ## 🛒 E-commerce
+- 🟡 `mercadolivre`: 8 ferramentas: produtos, ordens, busca, categorias | env:MERCADO_LIVRE_ACCESS_TOKEN | ~600 tokens
+- 🟡 `nuvemshop`: 13 ferramentas: produtos, pedidos, clientes, carrinho | env:NUVEMSHOP_ACCESS_TOKEN | ~600 tokens
 - 🔴 `vtex`: 33 ferramentas: catálogo, pedidos, logística, pricing | env:VTEX_API_KEY | ~1800 tokens
 - 🟡 `shopee`: 22 ferramentas: produtos, pedidos, logística | env:SHOPEE_API_KEY | ~600 tokens
 
@@ -51,6 +65,6 @@ Para ativar: `easy-mcp-br add <id>`. Só ative o que for usar.
 - 🟢 `filesystem`: Ler, escrever, mover, buscar arquivos | 🔓 publico | ~200 tokens
 
 ---
-📊 22 serviços, 29 MCPs, ~30.200 tokens se ativar TUDO
+📊 34 serviços, 41 MCPs, ~40.000 tokens se ativar TUDO
 ⚠️  NÃO ative tudo. Ative só o grupo necessário.
 🟢 baixo ~200 | 🟡 medio ~600 | 🔴 alto ~1800 tokens por MCP
