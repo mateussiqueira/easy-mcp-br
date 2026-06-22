@@ -42,6 +42,12 @@
   - `scripts/sync-discord-commands.js`: Sincroniza slash commands via PUT /commands
   - `scripts/com.easymcpbr.bot.plist`: launchd template para serviço no macOS
 
+### Done (recent)
+- Fundamentos científicos adicionados: 7 papers referenciados (Clark & Chalmers 1998, Cowan 2001, Liu et al. 2024 TACL, Hsieh et al. 2024 ACL, Sweller 1988, Yen et al. 2024 ACL, Forte 2022)
+- GitHub Pages atualizado com seção de ciência com toggle EN/PT + referências completas
+- README.md e README.pt.md com seção científica + catálogo atualizado (108 serviços, 20 grupos)
+- Bot Telegram + Discord funcionais (commit e push feitos)
+
 ### In Progress
 - Nada no momento
 
