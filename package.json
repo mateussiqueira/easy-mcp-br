@@ -15,7 +15,21 @@
     "brasil",
     "model-context-protocol",
     "brazilian-mcp",
-    "second-brain"
+    "second-brain",
+    "pix",
+    "nfe",
+    "pagamento",
+    "banking",
+    "fiscal",
+    "logistica",
+    "codespar",
+    "mercadopago",
+    "pagseguro",
+    "stone",
+    "cielo",
+    "nubank",
+    "itau",
+    "santander"
   ],
   "license": "MIT",
   "private": false,
@@ -28,11 +42,21 @@
     "url": "https://github.com/mateussiqueira/easy-mcp-br/issues"
   },
   "author": "Matthew Siqueira <matthew@cvaprovado.com.br>",
+  "bin": {
+    "easy-mcp-br": "./bin/easy-mcp-br.js",
+    "easy-mcp-br-bot": "./bot/index.js"
+  },
+  "scripts": {
+    "bot": "node bot/index.js",
+    "sync-telegram": "node scripts/sync-telegram-commands.js",
+    "sync-discord": "node scripts/sync-discord-commands.js"
+  },
   "dependencies": {
     "commander": "^12.0.0",
     "inquirer": "^9.0.0",
     "chalk": "^5.0.0",
-    "strip-json-comments": "^5.0.0"
+    "strip-json-comments": "^5.0.0",
+    "dotenv": "^16.0.0"
   },
   "type": "module"
 }

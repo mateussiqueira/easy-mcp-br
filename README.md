@@ -30,7 +30,7 @@
   ▼
 ┌─────────────────────────────────┐
 │        Service Catalog           │
-│  34 services · 41 MCPs · 10 grps│
+│  56 services · 56 MCPs · 10 grupos│
 │  Pagamento │ Fiscal │ Logística  │
 │  Comunicação │ CRM │ Dados BR    │
 │  Banking │ E-commerce │ Infra    │
@@ -84,22 +84,22 @@ curl -sL https://raw.githubusercontent.com/mateussiqueira/easy-mcp-br/main/scrip
 | **MCP Server** (`mcp-server/`) | 5 tools: list, search, info, config, budget | MCP clients, composability |
 | **Skill** (`skill("easy-mcp-br")`) | Full second brain loaded as opencode skill | Max context for the model |
 
-## 📦 Catalog — 34 services, 41 MCPs, 10 groups
+## 📦 Catalog — 56 services, 56 MCP packages, 10 groups
 
 | Group | Cost | `easy-mcp-br use <group>` |
 |-------|------|--------------------------|
-| 🇧🇷 BR Data | 🟢 ~600t | `viacep`, `brasilapi`, `ibge` |
+| 🇧🇷 BR Data | 🟢 ~600t | `viacep`, `brasilapi`, `ibge`, `mcpbrasil` |
 | 🛠️ Dev | 🟡 ~2,000t | `github`, `postgres`, `redis`, `filesystem` |
-| 📱 Communication | 🟡 ~2,400t | `twilio`, `zapi` |
+| 📱 Communication | 🟡 ~2,400t | `twilio`, `zapi`, `evolutionapi` |
 | 🤝 CRM & Support | 🟡 ~3,000t | `rdstation`, `piperun`, `zendesk` |
 | 📦 Logistics | 🟡 ~1,200t | `correios`, `melhoreenvio` |
-| 📄 Tax/ERP | 🟡 ~3,000t | `nuvemfiscal`, `omie`, `contaazul`, `bling`, `tinyerp` |
-| 🏦 Banking | 🟡 ~1,800t | `starkbank`, `bancointer`, `contasimples` |
-| 💳 Payments | 🔴 ~9,200t | `stripe`, `mercadopago`, `pagseguro`, `asaas`, `abacatepay`, `iugu`, `zoop` |
+| 📄 Tax/ERP | 🟡 ~3,000t | `nuvemfiscal`, `focusnfe`, `omie`, `contaazul`, `bling`, `tinyerp`, `nfeio`, `mcpfiscalbrasil` |
+| 🏦 Banking | 🟡 ~1,800t | `starkbank`, `bancointer`, `contasimples`, `pixbcb`, `openfinance`, `nubank`, `itau`, `santander`, `bradesco`, `caixa`, `bb`, `btg`, `c6`, `sicoob` |
+| 💳 Payments | 🔴 ~9,200t | `stripe`, `mercadopago`, `pagseguro`, `asaas`, `abacatepay`, `iugu`, `zoop`, `pagarme`, `stone`, `cielo`, `getnet`, `efi`, `celcoin` |
 | 🛒 E-commerce | 🔴 ~3,600t | `vtex`, `shopee`, `mercadolivre`, `nuvemshop` |
 | ☁️ Infrastructure | 🔴 ~12,600t | `hostinger` (7 MCPs) |
 
-> ⚠️ **Activate ALL** = ~39,400 tokens. **Recommended**: keep below 3,000t.
+> ⚠️ **Activate ALL** = ~1,357 tools across 56 services. **Recommended**: keep below 3,000t.
 
 ## Token cost philosophy
 
@@ -107,9 +107,9 @@ Each service has a `tokenCost` based on the number of MCP tools it exposes:
 
 | Cost | Per MCP | Tool count | Examples |
 |------|---------|------------|----------|
-| 🟢 **Baixo** | ~200t | 1–10 tools | AbacatePay, BrasilAPI, IBGE, ViaCEP, Filesystem |
-| 🟡 **Médio** | ~600t | 10–20 tools | Stripe, Asaas, GitHub, Correios, Bling, Zendesk |
-| 🔴 **Alto** | ~1800t | 20+ tools or multi-MCP | Mercado Pago, PagSeguro, VTEX, PipeRun, Hostinger |
+| 🟢 **Baixo** | ~200t | 1–10 tools | AbacatePay, BrasilAPI, IBGE, ViaCEP, Filesystem, BB, BTG, C6, Sicoob |
+| 🟡 **Médio** | ~600t | 10–20 tools | Asaas, GitHub, Correios, Bling, Zendesk, Pix BCB, EFI, Celcoin, Open Finance |
+| 🔴 **Alto** | ~1800t | 20+ tools or multi-MCP | Mercado Pago, PagSeguro, VTEX, PipeRun, Hostinger, Stone, Pagar.me, Cielo, MCP-Brasil |
 
 A workflow combines MCPs from different groups for a specific task:
 
@@ -171,7 +171,7 @@ Based on the April 2026 RCE disclosure in all MCP SDKs and practices from the ec
 | Local process execution | MCPs run as **unprivileged processes**. `doctor` warns about any suspicious command paths |
 | Dependency hijacking | `doctor` checks `npm audit` status. Pin versions in production |
 | Token leakage | Second brain never sends API keys to the model. Keys stay in `opencode.jsonc` |
-| Supply chain | All 34 services verified. `update --apply` uses npm + GitHub releases |
+| Supply chain | All 56 services verified. `update --apply` uses npm + GitHub releases |
 
 **Pro tip**: Use environment-specific tokens. A `_TEST` or `_SANDBOX` suffix in the env var name is a good practice.
 
