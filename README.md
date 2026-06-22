@@ -2,10 +2,23 @@
 
 **Second brain para MCPs brasileiros e globais. Consome poucos tokens porque você só ativa o que precisa.**
 
-## ⚡ Quick start
+## ⚡ Instalação
 
 ```bash
+# via npm (recomendado)
 npx easy-mcp-br init
+
+# via npm global
+npm install -g easy-mcp-br
+
+# via Homebrew (macOS)
+brew install mateussiqueira/tap/easy-mcp-br
+
+# via APT (Debian/Ubuntu)
+sudo apt install easy-mcp-br
+
+# via script direto (sem npm)
+curl -sL https://raw.githubusercontent.com/mateussiqueira/easy-mcp-br/main/scripts/install.sh | bash
 ```
 
 ## 🧠 Filosofia (aprendida dos melhores)

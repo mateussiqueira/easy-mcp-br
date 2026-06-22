@@ -2,10 +2,23 @@
 
 **Second brain for Brazilian and global MCPs in opencode. Low token cost because you only activate what you need.**
 
-## ⚡ Quick start
+## ⚡ Installation
 
 ```bash
+# via npm (recommended)
 npx easy-mcp-br init
+
+# via npm global
+npm install -g easy-mcp-br
+
+# via Homebrew (macOS)
+brew install mateussiqueira/tap/easy-mcp-br
+
+# via APT (Debian/Ubuntu)
+sudo apt install easy-mcp-br
+
+# via direct script (no npm needed)
+curl -sL https://raw.githubusercontent.com/mateussiqueira/easy-mcp-br/main/scripts/install.sh | bash
 ```
 
 ## 🧠 Philosophy (learned from the best)

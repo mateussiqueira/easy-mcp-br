@@ -1,0 +1,5 @@
+.github/
+brew/
+scripts/
+Makefile
+*.md

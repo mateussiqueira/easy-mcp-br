@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages
+        run: make release
+
+      - name: Generate Homebrew formula
+        run: node scripts/build-brew.js
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*
+          generate_release_notes: true
+
+      - name: Publish to npm
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: \${{ secrets.NPM_TOKEN }}
+
+      - name: Homebrew Bump Formula
+        if: github.repository == 'mateussiqueira/easy-mcp-br'
+        uses: Homebrew/actions/bump-formula@master
+        with:
+          formula: easy-mcp-br
+          tag: \${{ github.ref_name }}
+          revision: \${{ github.sha }}
+          token: \${{ secrets.GH_BREW_TOKEN }}
