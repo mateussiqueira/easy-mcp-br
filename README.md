@@ -1,79 +1,212 @@
 # easy-mcp-br 🧠🇧🇷
 
-**Second brain para MCPs brasileiros e globais. Consome poucos tokens porque você só ativa o que precisa.**
+**Second brain for Brazilian and global MCPs in opencode. Low token cost because you only activate what you need.**
 
-## ⚡ Instalação
+## Architecture
+
+```
+┌─────────────────────────────────────────────────┐
+│                   User                           │
+│  opencode (chat) │ terminal │ MCP client         │
+└──────┬──────┬──────┬──────┬──────────────────────┘
+       │      │      │      │
+  ┌────┘  ┌───┘  ┌──┘   ┌──┘
+  │       │      │      │
+  ▼       ▼      ▼      ▼
+┌────┐ ┌────┐ ┌────┐ ┌──────┐
+│CLI │ │MCP │ │Plugin│ │Skill │
+│12  │ │Svr │ │4     │ │system│
+│cmd │ │5 t │ │tools │ │      │
+└─┬──┘ └────┘ └──────┘ └──────┘
+  │
+  ▼
+┌─────────────────────────────────┐
+│        Second Brain              │
+│  brain/reference.md  (1 lin/MCP)│
+│  brain/SKILL.md      (rules)    │
+│  brain/token-budget.md (costs)  │
+└─────────────────────────────────┘
+  │
+  ▼
+┌─────────────────────────────────┐
+│        Service Catalog           │
+│  34 services · 41 MCPs · 10 grps│
+│  Pagamento │ Fiscal │ Logística  │
+│  Comunicação │ CRM │ Dados BR    │
+│  Banking │ E-commerce │ Infra    │
+│  Desenvolvimento                  │
+└─────────────────────────────────┘
+```
+
+## ⚡ Installation
 
 ```bash
-# via npm (recomendado)
+# npm on-the-fly (recommended)
 npx easy-mcp-br init
 
-# via npm global
+# npm global
 npm install -g easy-mcp-br
 
-# via Homebrew (macOS)
+# Homebrew (macOS)
 brew install mateussiqueira/tap/easy-mcp-br
 
-# via APT (Debian/Ubuntu)
+# APT (Debian/Ubuntu)
 sudo apt install easy-mcp-br
 
-# via script direto (sem npm)
+# Direct (no npm needed)
 curl -sL https://raw.githubusercontent.com/mateussiqueira/easy-mcp-br/main/scripts/install.sh | bash
 ```
 
-## 🧠 Filosofia (aprendida dos melhores)
+## Why this exists
 
-Analisamos **getmcp** (19 apps), **MCPHub** (2,1k★), **mcp-manager** (Homebrew-like), **Context7** (54k★),
-**mcp-hub** (494★), **Playwright MCP** (30k★), e outros.
+**The problem**: Each MCP you load adds tokens to every conversation turn. Loading 10 MCPs can cost **10–32× more** than using CLI tools directly. Most MCP managers either load everything (token explosion) or require manual config editing (bad DX).
 
-| Lição | Como aplicamos |
-|-------|---------------|
-| **Token explosion** é o maior problema (10-32× mais caro que CLI) | Second brain de 1 linha por MCP + lazy loading |
-| **Nunca carregar tudo** (Context7: on-demand) | `brain/reference.md` tem 29 linhas de MCP — o modelo consulta antes de ativar |
-| **DX impecável** (getmcp: auto-detect, merge-only, dry-run) | `--dry-run`, `use <grupo>`, merge-only |
-| **Segurança importa** (RCE em todos SDKs MCP em Abr/2026) | Warnings, recomendar keys restritas |
-| **Agrupar por domínio** (MCPHub: grupos de servidores) | 9 grupos com custo em tokens |
+**The solution**: A second brain approach inspired by [Context7](https://github.com/context7/context7) (54k★), [getmcp](https://getmcp.com) (19 apps), [MCPHub](https://github.com/Jeamee/MCPHub) (2k★), [superpowers](https://github.com/obra/superpowers) (234k★), and [mcp-hub](https://github.com/tevops/mcp-hub) (494★):
 
-## 📦 Catálogo com custo em tokens
+### What we learned from the leaders
 
-| Grupo | Custo total | 🟢🟡🔴 |
-|-------|-------------|--------|
-| 🇧🇷 Dados BR | ~400t | `brasilapi` `ibge` |
-| 🛠️ Dev | ~2.000t | `github` `postgres` `redis` `filesystem` |
-| 📱 Comunicação | ~600t | `zapi` |
-| 📦 Logística | ~1.200t | `correios` `melhoreenvio` |
-| 📄 Fiscal/ERP | ~1.200t | `nuvemfiscal` `omie` |
-| 🏦 Banking | ~600t | `starkbank` |
-| 💳 Pagamento | ~9.200t | `stripe` `mercadopago` `pagseguro` `asaas` `abacatepay` `iugu` `zoop` |
-| 🛒 E-commerce | ~2.400t | `vtex` `shopee` |
-| ☁️ Infra | ~12.600t | `hostinger` (7 MCPs) |
+| Project | Key insight | Applied as |
+|---------|------------|------------|
+| **Context7** (54k★) | On-demand activation — never load what you don't use | `brain/reference.md`: 1 line per MCP, activate only when needed |
+| **getmcp** (19 apps) | Auto-detect, merge-only config, dry-run preview | `--dry-run`, merge-only writes, `doctor` command |
+| **MCPHub** (2k★) | Group servers by domain, search by keywords | 10 groups with estimated token cost per group |
+| **superpowers** (234k★) | Plugin system + composable skills + strict typing | Plugin + MCP server + Skill three-layer architecture |
+| **Playwright MCP** (30k★) | Focused tool sets — don't bundle unrelated features | Each service has precise `tokenCost: 'baixo'/'medio'/'alto'` |
+| **mcp-manager** | Version management like Homebrew | `update --apply`, version checks, `doctor` diagnostics |
+| **mcp-hub** (494★) | Central catalog, multi-platform install | `list` + `search` + `info` commands, brew/apt/npm/curl install |
 
-> ⚠️ **Ativar TUDO** = ~30.200 tokens. Recomendado: mantenha abaixo de 3.000t.
+### Three interaction modes
 
-## Comandos
+| Mode | What | Best for |
+|------|------|----------|
+| **CLI** (`easy-mcp-br <cmd>`) | 12 commands: init, add, use, flow, list, search, brain, budget, doctor, update | Terminal users, scripting |
+| **Plugin** (`.opencode/plugins/easy-mcp-br.js`) | 4 MCP management tools inside opencode chat | Chat-first users |
+| **MCP Server** (`mcp-server/`) | 5 tools: list, search, info, config, budget | MCP clients, composability |
+| **Skill** (`skill("easy-mcp-br")`) | Full second brain loaded as opencode skill | Max context for the model |
 
-| Comando | Descrição |
-|---------|-----------|
-| `init` | Setup interativo com custo em tokens |
-| `add <id>` | Adicionar serviço (`--dry-run` para preview) |
-| `add <id> -k <key>` | Modo não-interativo |
-| `use <grupo>` | Ativar grupo inteiro (ex: `use dados_br`) |
-| `remove <id>` | Remover serviço |
-| `list` | Listar por grupo com token budget |
-| `brain` | Gerar second brain + skill + token budget |
-| `budget` | Relatório completo de tokens |
+## 📦 Catalog — 34 services, 41 MCPs, 10 groups
 
-## Como o second brain economiza tokens
+| Group | Cost | `easy-mcp-br use <group>` |
+|-------|------|--------------------------|
+| 🇧🇷 BR Data | 🟢 ~600t | `viacep`, `brasilapi`, `ibge` |
+| 🛠️ Dev | 🟡 ~2,000t | `github`, `postgres`, `redis`, `filesystem` |
+| 📱 Communication | 🟡 ~2,400t | `twilio`, `zapi` |
+| 🤝 CRM & Support | 🟡 ~3,000t | `rdstation`, `piperun`, `zendesk` |
+| 📦 Logistics | 🟡 ~1,200t | `correios`, `melhoreenvio` |
+| 📄 Tax/ERP | 🟡 ~3,000t | `nuvemfiscal`, `omie`, `contaazul`, `bling`, `tinyerp` |
+| 🏦 Banking | 🟡 ~1,800t | `starkbank`, `bancointer`, `contasimples` |
+| 💳 Payments | 🔴 ~9,200t | `stripe`, `mercadopago`, `pagseguro`, `asaas`, `abacatepay`, `iugu`, `zoop` |
+| 🛒 E-commerce | 🔴 ~3,600t | `vtex`, `shopee`, `mercadolivre`, `nuvemshop` |
+| ☁️ Infrastructure | 🔴 ~12,600t | `hostinger` (7 MCPs) |
 
-1. O modelo lê `brain/reference.md` (1 linha por MCP, ~29 linhas)
-2. Sabe o que existe sem nenhum MCP ativo
-3. Quando precisa de algo, pede: "Preciso ativar o Stripe. Permite?"
-4. Você ativa só aquele grupo: `easy-mcp-br use pagamento`
-5. Zero tokens desperdiçados com MCPs que não estão sendo usados
+> ⚠️ **Activate ALL** = ~39,400 tokens. **Recommended**: keep below 3,000t.
 
-## Segurança
+## Token cost philosophy
 
-- MCPs rodam LOCALMENTE com sua API key
-- RCE disclosure em Abr/2026 em todos SDKs MCP
-- Use keys restritas (só leitura quando possível)
-- Só instale de fontes oficiais (@codespar, npm oficial)
+Each service has a `tokenCost` based on the number of MCP tools it exposes:
+
+| Cost | Per MCP | Tool count | Examples |
+|------|---------|------------|----------|
+| 🟢 **Baixo** | ~200t | 1–10 tools | AbacatePay, BrasilAPI, IBGE, ViaCEP, Filesystem |
+| 🟡 **Médio** | ~600t | 10–20 tools | Stripe, Asaas, GitHub, Correios, Bling, Zendesk |
+| 🔴 **Alto** | ~1800t | 20+ tools or multi-MCP | Mercado Pago, PagSeguro, VTEX, PipeRun, Hostinger |
+
+A workflow combines MCPs from different groups for a specific task:
+
+```bash
+easy-mcp-br flow ecommerce-br   # VTEX + Correios + AbacatePay + Z-API
+easy-mcp-br flow payment-br      # Mercado Pago + Asaas + AbacatePay
+easy-mcp-br flow dev-full        # GitHub + PostgreSQL + Redis + Filesystem
+easy-mcp-br flow infra-br        # Hostinger (all 7 MCPs)
+easy-mcp-br flow fiscal-br       # Nuvem Fiscal + Omie + Bling
+```
+
+## Commands
+
+| Command | Description | Token conscious |
+|---------|-------------|----------------|
+| `init` | Interactive setup with cost table | ✅ Shows budget before writing |
+| `add <id>` | Add a single service | ✅ Dry-run: `--dry-run` |
+| `add <id> -k <key>` | Non-interactive mode | ✅ Key prompt bypass |
+| `use <group>` | Activate entire group | ✅ Batch activation saves steps |
+| `flow <name>` | Activate a workflow | ✅ Optimized group combo |
+| `remove <id>` | Remove a service | ✅ |
+| `list` | Catalog by group with cost | ✅ Budget column |
+| `info <id>` | Full service details + steps | ✅ Token cost shown |
+| `search <term>` | Search name, description, tags, group | ✅ No activation needed |
+| `brain` | Generate brain + skill + budget | ✅ Generates reference.md |
+| `budget` | Token report | ✅ |
+| `doctor` | Health + security check | ✅ Detects vulnerabilities |
+| `update` | Version check | ✅ |
+| `--dry-run` | Preview any command | ✅ No config mutation |
+
+## How the second brain saves tokens
+
+```
+Traditional:     [Load 41 MCPs] ────────→ ~39,400 tokens per turn
+                   ↓
+Second brain:    [Read reference.md] ──→ ~400 tokens
+                   ↓
+                 [Need Stripe?] ────────→ Ask user
+                   ↓
+                 [Activate pagamento] ──→ ~9,200 tokens (only when needed)
+                   ↓
+                 [Deactivate] ──────────→ Back to ~400 tokens
+```
+
+1. Model reads `brain/reference.md` (1 line per MCP, ~45 lines) — **~400 tokens**
+2. Knows every service exists with zero MCPs active
+3. When a task requires an MCP, asks: *"I need Stripe. Allow?"*
+4. You activate only the needed group: `easy-mcp-br use pagamento`
+5. Done? Remove unused groups: `easy-mcp-br remove stripe`
+
+## Security hardening
+
+Based on the April 2026 RCE disclosure in all MCP SDKs and practices from the ecosystem:
+
+| Risk | Mitigation |
+|------|-----------|
+| MCP SDK RCE (all vendors) | Only install from **official sources**: `@codespar`, `@modelcontextprotocol`, `@stripe/mcp`, `@twilio-alpha/mcp`, verified GitHub repos |
+| API key exposure | Use **restricted keys** (read-only when possible). Each service docs shows exactly which env var to set |
+| Local process execution | MCPs run as **unprivileged processes**. `doctor` warns about any suspicious command paths |
+| Dependency hijacking | `doctor` checks `npm audit` status. Pin versions in production |
+| Token leakage | Second brain never sends API keys to the model. Keys stay in `opencode.jsonc` |
+| Supply chain | All 34 services verified. `update --apply` uses npm + GitHub releases |
+
+**Pro tip**: Use environment-specific tokens. A `_TEST` or `_SANDBOX` suffix in the env var name is a good practice.
+
+## Doctor command
+
+```bash
+easy-mcp-br doctor
+```
+
+Checks:
+- opencode config file exists and is valid JSONC
+- Which MCPs are currently active
+- Total estimated token cost of active MCPs
+- Each active MCP's source is from a trusted registry
+- npm and Node.js availability
+- Brain files integrity
+- Security audit: warns about untrusted sources
+
+## Search
+
+```bash
+easy-mcp-br search pix         # Payment services with Pix
+easy-mcp-br search nfe         # Tax services with NF-e
+easy-mcp-br search erp         # ERP services
+easy-mcp-br search whatsapp    # Communication
+```
+
+## 🧪 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for adding new services, token cost guidelines, and PR checklist.
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+**🧠 easy-mcp-br** — *Second brain for MCPs. Not a MCP manager. A token-conscious productivity layer.*
